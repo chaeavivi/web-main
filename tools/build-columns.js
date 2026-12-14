@@ -45,6 +45,7 @@ ${extra}</head>
       <a href="${rel}cases.html">사례</a>
       <a href="${rel}column.html" aria-current="page">칼럼</a>
       <a href="${rel}class.html">개인 클래스</a>
+      <a href="${rel}instructor.html">강사 양성</a>
       <a class="cta" href="${rel}business.html#contact">교육 문의하기</a>
     </nav>
   </div>
@@ -175,7 +176,7 @@ var h=decodeURIComponent(location.hash.slice(1));if(h&&[].some.call(tabs,functio
  fs.writeFileSync(path.join(SITE,"column.html"),list);
  // 4) sitemap
  const today=new Date().toISOString().slice(0,10);
- const urls=["", "about.html","business.html","class.html","cases.html","column.html","privacy.html"].map(u=>`${BASE}/${u}`).concat(cols.map(c=>`${BASE}/column/${c.slug}.html`));
+ const urls=["", "about.html","business.html","class.html","instructor.html","cases.html","column.html","privacy.html"].map(u=>`${BASE}/${u}`).concat(cols.map(c=>`${BASE}/column/${c.slug}.html`));
  fs.writeFileSync(path.join(SITE,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
  // 5) home featured snippet (written to a file; inserted separately)
  const feat=(FEATURED.length?FEATURED.map(s=>cols.find(c=>c.slug===s)).filter(Boolean):cols.slice(0,3)).slice(0,3);
