@@ -34,7 +34,12 @@
       t.classList.add("reveal");
       if(n>0)t.style.transitionDelay=Math.min(n*70,420)+"ms";
     });
-    watch(targets,.12,"0px 0px -6% 0px",function(t){t.classList.add("in");});
+    /* 화면 절반보다 큰 블록(칼럼 목록 등)은 12%가 한 번에 보일 수 없어 영영 안 나타난다 → 조금이라도 보이면 바로 등장 */
+    var tall=[],normal=[],half=window.innerHeight*.5;
+    targets.forEach(function(t){(t.offsetHeight>half?tall:normal).push(t);});
+    var show=function(t){t.classList.add("in");};
+    watch(normal,.12,"0px 0px -6% 0px",show);
+    watch(tall,0,"0px",show);
   }
 
   /* 5. 스크롤 유도 화살표: 조금만 내리면 사라진다 */
