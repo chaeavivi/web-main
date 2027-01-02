@@ -59,6 +59,7 @@ img{max-width:100%;display:block}
 .hero.cue .wrap{padding-bottom:clamp(104px,12vw,150px)}
 .hero .eyebrow{color:var(--gold-soft)}
 .hero h1{font-size:clamp(1.7rem,4.2vw,2.9rem);max-width:22ch;color:#fff}
+.hero h1 strong{font-weight:inherit;color:var(--gold-soft)}
 .hero p{max-width:60ch;margin:18px 0 26px;font-size:1.05rem;color:rgba(255,255,255,.92)}
 .hero .btn{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 .hero .btn:hover{background:var(--gold-soft);border-color:var(--gold-soft)}
@@ -77,6 +78,7 @@ img{max-width:100%;display:block}
 .grid-3>*,.grid-2>*{min-width:0}
 .col{border-top:1px solid var(--ink);padding-top:18px}
 .col h3{font-size:1.15rem;margin-bottom:8px}
+.col p.sub{font-size:.88rem;font-weight:600;color:var(--brown);margin:-2px 0 10px}
 .col p{color:var(--muted);font-size:.98rem}
 .col a.more{text-decoration:none;font-weight:600;color:var(--brown);font-size:.95rem;border-bottom:2px solid var(--gold);padding-bottom:2px}
 .col a.more::after{content:" →"}
